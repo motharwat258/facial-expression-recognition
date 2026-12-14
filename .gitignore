@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# dataset and training runs (created by the notebook)
+fer2013/
+runs/
+*.zip
+
+# pretrained weights downloaded by ultralytics (the trained model in model/ is kept)
+/yolo11n-cls.pt
+/yolo11n.pt
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
