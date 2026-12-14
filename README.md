@@ -56,6 +56,7 @@ facial_expression_recognition/
 │   ├── fer_yolo_cls.pt                 trained YOLO model (created by the notebook)
 │   └── face_detection_yunet_2023mar.onnx  face detector (from opencv_zoo)
 ├── requirements.txt
+├── packages.txt                        system package for OpenCV on Streamlit Cloud
 └── README.md
 ```
 
@@ -83,6 +84,8 @@ pip install -r requirements.txt
 ## Training
 
 Run `facial_expression_recognition.ipynb` from top to bottom. A GPU is recommended (Google Colab works).
+`requirements.txt` installs the CPU version of PyTorch (enough for the app). To train on your own NVIDIA GPU,
+install the CUDA version from [pytorch.org](https://pytorch.org/get-started/locally/).
 At the end it saves `model/fer_yolo_cls.pt`.
 If you train on Colab, download that file and put it in the `model/` folder.
 
