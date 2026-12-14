@@ -62,7 +62,7 @@ facial_expression_recognition/
 ## Setup
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/motharwat258/facial-expression-recognition.git
 cd facial_expression_recognition
 python -m venv .venv
 ```
