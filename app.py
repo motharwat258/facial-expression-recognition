@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import pandas as pd
 import streamlit as st
-from PIL import Image
+from PIL import Image, ImageOps
 
 from model.predict import inference
 
@@ -23,7 +23,8 @@ else:
     file = st.camera_input("Take a photo")
 
 if file is not None:
-    image = np.array(Image.open(file).convert("RGB"))
+    # exif_transpose: phone photos are often saved sideways with a "rotate" tag
+    image = np.array(ImageOps.exif_transpose(Image.open(file)).convert("RGB"))
 
     try:
         results = inference(image)

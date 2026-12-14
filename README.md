@@ -27,7 +27,7 @@ validation split (10% of train), so no manual download is needed.
 | Model | Notes |
 | --- | --- |
 | Baseline | `yolo11n-cls.yaml`, same architecture with random weights, 10 epochs |
-| Final | `yolo11n-cls.pt` pretrained, fine-tuned with AdamW, learning rate picked from 2 values, early stopping |
+| Final | `yolo11n-cls.pt` pretrained, fine-tuned with AdamW, learning rate picked from 2 values, 40 epochs, best epoch kept |
 
 Metrics are accuracy and macro F1 (macro F1 because of the class imbalance).
 
@@ -41,7 +41,8 @@ Test set (7,178 images):
 | YOLO11n-cls fine-tuned (lr 0.001, 40 epochs) | 0.676 | 0.666 |
 
 Per class F1 of the final model: happy 0.88, surprise 0.78, disgust 0.72, neutral 0.64, angry 0.61,
-sad 0.54, fear 0.48. Fear and sad are the hardest classes.
+sad 0.54, fear 0.48. Fear and sad are the hardest classes. The most common mistakes are
+fear predicted as sad, sad predicted as neutral and disgust predicted as angry.
 
 ## Project structure
 
@@ -62,9 +63,11 @@ facial_expression_recognition/
 
 ## Setup
 
+Tested with Python 3.11.
+
 ```bash
 git clone https://github.com/motharwat258/facial-expression-recognition.git
-cd facial_expression_recognition
+cd facial-expression-recognition
 python -m venv .venv
 ```
 
@@ -99,7 +102,9 @@ Then open http://localhost:8501.
 
 ## Limitations
 
-- FER2013 is a hard dataset with some noisy labels, so the model makes mistakes, mainly between fear/surprise and sad/neutral.
+- FER2013 is a hard dataset with some noisy labels, so the model makes mistakes, mainly fear/sad, sad/neutral and disgust/angry.
+- The model was trained on FER2013 crops, while the app crops faces with YuNet. The crops are framed a bit differently,
+  so results on real photos can be a little lower than the test score.
 - Face detection uses YuNet with a confidence threshold of 0.8. I first used a Haar cascade, but it put boxes on things
   that were not faces. Very small, blurry or side faces can still be missed. If no face is found the app says so and predicts nothing.
 - The prediction is the visible facial expression only. It should not be taken as proof of a person's real emotional state.
