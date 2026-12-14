@@ -13,7 +13,7 @@ How it works:
 The Streamlit app accepts an uploaded image or a photo from the camera and shows the predicted
 expression of every face with its confidence and the probability of each class.
 
-**Demo:** not deployed yet.
+**Demo:** https://fer-yolo-motharwat.streamlit.app (Streamlit Community Cloud)
 
 ## Dataset
 
