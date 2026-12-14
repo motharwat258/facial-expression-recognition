@@ -13,7 +13,7 @@ How it works:
 The Streamlit app accepts an uploaded image or a photo from the camera and shows the predicted
 expression of every face with its confidence and the probability of each class.
 
-**Demo:** https://fer-yolo-motharwat.streamlit.app (Streamlit Community Cloud)
+Live demo: https://fer-yolo-motharwat.streamlit.app
 
 ## Dataset
 
@@ -46,20 +46,14 @@ fear predicted as sad, sad predicted as neutral and disgust predicted as angry.
 
 ## Project structure
 
-```
-facial_expression_recognition/
-├── app.py                              Streamlit app
-├── facial_expression_recognition.ipynb EDA, preprocessing, training, evaluation, export
-├── model/
-│   ├── __init__.py
-│   ├── predict.py                      loads the model, inference(data)
-│   ├── preprocess.py                   face detection, crop, grayscale, resize
-│   ├── fer_yolo_cls.pt                 trained YOLO model (created by the notebook)
-│   └── face_detection_yunet_2023mar.onnx  face detector (from opencv_zoo)
-├── requirements.txt
-├── packages.txt                        system package for OpenCV on Streamlit Cloud
-└── README.md
-```
+- `app.py` - the Streamlit app
+- `facial_expression_recognition.ipynb` - EDA, preprocessing, training, evaluation and export
+- `model/predict.py` - loads the model, `inference(data)` returns the predictions
+- `model/preprocess.py` - face detection, crop, grayscale, resize
+- `model/fer_yolo_cls.pt` - the trained YOLO model (saved by the notebook)
+- `model/face_detection_yunet_2023mar.onnx` - YuNet face detector (from opencv_zoo)
+- `requirements.txt` - Python packages
+- `packages.txt` - system package OpenCV needs on Streamlit Cloud
 
 ## Setup
 
